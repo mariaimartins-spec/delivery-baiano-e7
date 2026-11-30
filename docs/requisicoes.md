@@ -15,3 +15,5 @@ Ligar o servidor: `npm run api`. Testar em outro terminal, no Git Bash.
 | 9 | `PATCH /pedidos/1/status` com "saiu para entrega" | 200, o pedido com o status novo | |
 | 10 | `PATCH /pedidos/1/status` com "voando" | 400, status inválido | |
 | 11 | `PATCH /pedidos/999/status` com "entregue" | 404, pedido 999 não existe | |
+
+Conferido de novo em 30/11, depois das camadas (Aula 20): as 11 deram o mesmo resultado.
