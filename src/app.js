@@ -8,6 +8,7 @@ import {
   ErroValidacao,
   ErroNaoEncontrado,
   ErroNaoAutenticado
+  ErroSemPermissao
 } from "./erros.js";
 
 const app = express();
@@ -45,6 +46,11 @@ app.use((erro, req, res, next) => {
   if (erro instanceof ErroNaoAutenticado) {
     return res.status(401).json({ erro: erro.message });
   }
+
+  if (erro instanceof ErroSemPermissao) {
+  return res.status(403).json({ erro: erro.message });
+}
+
   if (erro.type === "entity.parse.failed") {
     return res.status(400).json({ erro: "o corpo não é um JSON válido" });
   }
