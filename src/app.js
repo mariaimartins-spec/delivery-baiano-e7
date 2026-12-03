@@ -4,11 +4,12 @@ import path from "node:path";
 import rotasProdutos from "./rotas/produtos.js";
 import rotasPedidos from "./rotas/pedidos.js";
 import rotasAuth from "./rotas/auth.js";
+import rotasRelatorios from "./rotas/relatorios.js";
 import {
   ErroValidacao,
   ErroNaoEncontrado,
-  ErroNaoAutenticado
-  ErroSemPermissao
+  ErroNaoAutenticado,
+  ErroSemPermissao,
 } from "./erros.js";
 
 const app = express();
@@ -29,10 +30,13 @@ app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 app.use(rotasProdutos);
 app.use(rotasPedidos);
 app.use(rotasAuth);
+app.use(rotasRelatorios);
 
 // 5. Nenhuma rota atendeu: 404
 app.use((req, res) => {
-  res.status(404).json({ erro: `rota não encontrada: ${req.method} ${req.url}` });
+  res
+    .status(404)
+    .json({ erro: `rota não encontrada: ${req.method} ${req.url}` });
 });
 
 // 6. A central de erros: cada erro com o seu status
@@ -48,8 +52,8 @@ app.use((erro, req, res, next) => {
   }
 
   if (erro instanceof ErroSemPermissao) {
-  return res.status(403).json({ erro: erro.message });
-}
+    return res.status(403).json({ erro: erro.message });
+  }
 
   if (erro.type === "entity.parse.failed") {
     return res.status(400).json({ erro: "o corpo não é um JSON válido" });
