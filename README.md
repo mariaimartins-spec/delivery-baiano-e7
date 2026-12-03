@@ -77,3 +77,10 @@ Pelo psql (SQL Shell, no Windows), as barras do caminho são `/`:
 \c delivery
 \i 'D:/projetos/delivery-baiano-eN/db/schema.sql'
 \i 'D:/projetos/delivery-baiano-eN/db/seed.sql'
+
+## Configuração
+
+1. Copie o `.env.example` para `.env`: `cp .env.example .env`
+2. Gere um segredo e cole no `JWT_SEGREDO` do `.env`:
+   `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`
+3. O `.env` nunca vai para o GitHub.
