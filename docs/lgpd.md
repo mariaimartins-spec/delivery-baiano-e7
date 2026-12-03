@@ -10,9 +10,9 @@ Equipe E7 - versão de 03/12/2026
 | nome (da conta) | data/usuarios.json | identificar o cliente | execução do contrato | o próprio cliente | enquanto a conta existir |
 | telefone (opcional) | data/usuarios.json | contato sobre a entrega | consentimento do cliente | o próprio cliente | enquanto a conta existir |
 | senha (só o hash) | data/usuarios.json | provar quem é no login | execução do contrato | ninguém (o hash nunca sai da API) | enquanto a conta existir |
-| nome do cliente (no pedido) | data/pedidos.json e data/relatorio-pedidos.csv | saber para quem é o pedido | execução do contrato | o dono do pedido, a cozinha e a admin | 12 meses após a entrega (sugestão) |
-| bairro | data/pedidos.json e data/relatorio-pedidos.csv | fazer a entrega | execução do contrato | o dono do pedido, a cozinha e a admin | 12 meses após a entrega (sugestão) |
-| usuarioId (dono do pedido) | data/pedidos.json | o cliente ver só os pedidos dele | execução do contrato | o sistema | 12 meses após a entrega (sugestão) |
+| nome do cliente (no pedido) | data/pedidos.json e data/relatorio-pedidos.csv | saber para quem é o pedido | execução do contrato | o dono do pedido, a cozinha e a admin | 12 meses após a entrega  |
+| bairro | data/pedidos.json e data/relatorio-pedidos.csv | fazer a entrega | execução do contrato | o dono do pedido, a cozinha e a admin | 12 meses após a entrega  |
+| usuarioId (dono do pedido) | data/pedidos.json | o cliente ver só os pedidos dele | execução do contrato | o sistema | 12 meses após a entrega  |
 
 O sistema não guarda endereço completo nem CPF: só o bairro. O relatório
 CSV da admin não leva e-mail nem telefone.
