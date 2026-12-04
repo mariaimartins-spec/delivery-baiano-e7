@@ -13,21 +13,30 @@ function texto(valor) {
 }
 
 // POST /auth/cadastro
+
+
 export function validarCadastro(req, res, next) {
   const corpo = req.body ?? {};
   const nome = texto(corpo.nome);
   const email = texto(corpo.email).toLowerCase();
-  const telefone = texto(corpo.telefone).replace(/[\s().-]/g, ""); // (71) 99999-0000 vira 71999990000
+  const telefone = texto(corpo.telefone);
+
+  if (corpo.aceitouPrivacidade !== true) {
+    throw new ErroValidacao("para criar a conta, aceite o aviso de privacidade");
+  }
 
   if (!NOME.test(nome)) {
     throw new ErroValidacao("nome inválido: só letras, de 2 a 80");
   }
+
   if (!EMAIL.test(email) || email.length > 120) {
     throw new ErroValidacao("e-mail inválido");
   }
+
   if (telefone && !TELEFONE.test(telefone)) {
     throw new ErroValidacao("telefone inválido: DDD e número, só dígitos");
   }
+
   if (typeof corpo.senha !== "string" || corpo.senha.length > 72) {
     throw new ErroValidacao(
       "a senha precisa ser um texto de até 72 caracteres",
@@ -39,9 +48,12 @@ export function validarCadastro(req, res, next) {
     email,
     telefone: telefone || undefined,
     senha: corpo.senha,
+    aceitouPrivacidade: true,
   };
+
   next();
 }
+
 
 // POST /auth/login: qualquer problema dá a mesma resposta do login errado
 export function validarLogin(req, res, next) {

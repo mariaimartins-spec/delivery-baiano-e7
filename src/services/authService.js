@@ -6,6 +6,7 @@ import { SEGREDO_JWT, VALIDADE_TOKEN } from "../config/auth.js";
 import { ErroValidacao, ErroNaoAutenticado } from "../erros.js";
 
 const CUSTO = 10; // 2 elevado a 10 voltas no bcrypt
+const VERSAO_AVISO = "2026-12-04";
 
 // A senhaHash nunca sai da API
 function semSenha({ senhaHash, ...usuario }) {
@@ -13,7 +14,7 @@ function semSenha({ senhaHash, ...usuario }) {
 }
 
 // Cria a conta: sempre com perfil cliente, a senha vira hash
-export async function cadastrar({ nome, email, telefone, senha }) {
+export async function cadastrar({ nome, email, telefone, senha, aceitouPrivacidade }) {
   if (!nome || !email) {
     throw new ErroValidacao("informe nome e e-mail");
   }
@@ -24,7 +25,20 @@ export async function cadastrar({ nome, email, telefone, senha }) {
     throw new ErroValidacao("e-mail já cadastrado");
   }
   const senhaHash = await bcrypt.hash(senha, CUSTO);
-  const usuario = await repositorio.salvar({ nome, email, telefone, senhaHash, perfil: "cliente" });
+
+// A prova do consentimento: qual versão do aviso a pessoa aceitou, e quando
+const consentimento = aceitouPrivacidade
+  ? { versao: VERSAO_AVISO, em: new Date().toISOString() }
+  : null;
+
+const usuario = await repositorio.salvar({
+  nome,
+  email,
+  telefone,
+  senhaHash,
+  perfil: "cliente",
+  consentimento
+});
   return semSenha(usuario);
 }
 
