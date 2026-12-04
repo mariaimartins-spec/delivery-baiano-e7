@@ -54,5 +54,35 @@ CSV da admin não leva e-mail nem telefone.
 - O .env, com o segredo do token, nunca vai para o Git. Só o .env.example,
   sem valor de verdade.
 - A senha nunca é guardada em texto: só o hash. Senha de exemplo não vai
+
+## 5. Consentimento
+
+O cliente aceita o aviso de privacidade no cadastro, marcando a caixa.
+O aviso fica em /privacidade.html. O sistema guarda a versão do aviso
+e a data do aceite como prova. A conta da cozinha e a da admin não têm
+consentimento, porque a base legal é o contrato de trabalho.
+
+## 6. Excluir a conta
+
+Ao excluir a conta (DELETE /auth/conta), são apagados nome, e-mail,
+telefone e senha. Os pedidos continuam, sem o nome, porque a contadora
+precisa dos valores. O login com aquela conta passa a dar 401. A exclusão
+é imediata. 
+
+## 7. Auditoria
+
+| Campo     | Exemplo                       | Por que guardar                        |
+|-----------|-------------------------------|----------------------------------------|
+| em        | 2026-12-04T15:02:11.000Z      | saber quando o acesso aconteceu        |
+| usuarioId | 3                             | saber quem fez a ação                  |
+| caminho   | /pedidos/1                    | saber qual parte do sistema foi usada  |
+| status    | 200                           | saber se deu certo ou não              |
+| ip        | 192.168.0.12                  | saber de onde veio o acesso            |
+
+O que nunca entra na auditoria: senha, token e corpo da requisição.
+
+Quem pode ler: a admin, por ter acesso à máquina do servidor.
+
+Por quanto tempo fica: 6 meses, como diz o aviso de privacidade.
   em guia, issue nem README.
 - Isso se liga à seção 5 da política de segurança da equipe.
