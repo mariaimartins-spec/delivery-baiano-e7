@@ -1,0 +1,32 @@
+# Retrospectiva da Sprint 3 - Pedido seguro
+Equipe (número da equipe) - 04/12/2026 - Scrum Master: (nome do Scrum Master)
+
+## O que a equipe entregou
+| Item | Aula | Na main? |
+|---|---|---|
+| Camadas (rota, controller, service, repository) | 20 | sim |
+| Política de segurança e matriz de permissões | 23 | sim |
+| Cadastro e login com senha em hash | 24 | sim |
+| Perfis nas rotas, .env e validação (S3-04) | 25 | sim |
+| LGPD: consentimento, excluir a conta, auditoria (S3-05) | 26 | sim (PRs #78, #79, #80 e #81) |
+
+## Continuar
+- Dividir o trabalho em branches separadas (consentimento, excluir conta e auditoria), que juntaram sem conflito.
+- Combinar no grupo quem faz cada passo antes de começar, mesmo na aula remota.
+- Abrir pull request para cada mudança, em vez de mexer direto na main.
+
+## Parar
+- Deixar os testes das requisições (L1 a L12) para o fim do dia.
+- Mesclar os PRs sem rodar a API completa depois de cada merge.
+- Esquecer um documento (o retro-sprint3.md ficou para depois dos merges de código).
+
+## Começar
+- Rodar a API e conferir as requisições logo depois de cada merge.
+- Usar o Codespaces ou um computador para testar quando só uma integrante tem como programar.
+- Conferir o checklist da issue antes de fechar a atividade.
+
+## Combinados para a Sprint 4
+- Maria Izabel confere o checklist da issue e os documentos (lgpd.md, requisicoes.md e retro) antes de cada entrega - responsável: Maria Izabel
+- Rodar as requisições da tabela (L1 a L12) e marcar "Deu certo?" no docs/requisicoes.md depois dos merges - responsável: Kaylane
+- Revisar os pull requests em até um dia e só aprovar depois de conferir o código com o guia - responsável: Maria Paula
+- Manter o grupo atualizado: avisar quem faz cada passo e quando abrir o PR - responsável: Maria Izabel
