@@ -1,5 +1,5 @@
 // src/services/relatorioService.js - os pedidos viram uma planilha CSV
-import * as repositorio from "../repositories/pedidoArquivoRepository.js";
+import * as repositorio from "../repositories/pedidoPgRepository.js";
 
 // Texto com ; ou aspas vai entre aspas, e a aspa de dentro dobra
 function campo(valor) {
@@ -15,7 +15,10 @@ function dataBr(iso) {
   if (!iso) return "";
   const d = new Date(iso);
   const dia = d.toLocaleDateString("pt-BR");
-  const hora = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  const hora = d.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
   return `${dia} ${hora}`;
 }
 
@@ -37,9 +40,10 @@ export function gerarCsv(pedidos) {
     ];
     linhas.push(colunas.map(campo).join(";"));
   }
-  return "\uFEFF" + linhas.join("\n") + "\n";
+    return "\uFEFF" + linhas.join("\n") + "\n";
 }
 
 export async function pedidosCsv() {
   return gerarCsv(await repositorio.listar());
 }
+
