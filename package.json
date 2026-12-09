@@ -4,11 +4,11 @@
     "description": "Sistema de delivery de comida baiana",
     "main": "src/demo-pedido.js",
     "scripts": {
-    "start": "node src/demo-pedido.js",
-    "dev": "node --watch src/demo-pedido.js",
-    "test": "node --test",
-    "api": "node --watch src/server.js"
-},
+        "start": "node src/demo-pedido.js",
+        "dev": "node --watch src/demo-pedido.js",
+        "test": "node --test",
+        "api": "node --watch src/server.js"
+    },
     "keywords": [
         "delivery",
         "comida-baiana",
@@ -29,6 +29,7 @@
         "bcryptjs": "^3.0.3",
         "dayjs": "^1.11.23",
         "express": "^5.3.0",
-        "jsonwebtoken": "^9.0.3"
+        "jsonwebtoken": "^9.0.3",
+        "pg": "^8.23.1"
     }
 }
