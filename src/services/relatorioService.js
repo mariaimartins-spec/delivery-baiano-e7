@@ -1,4 +1,4 @@
-﻿// src/services/relatorioService.js - os pedidos viram uma planilha CSV
+// src/services/relatorioService.js - os pedidos viram uma planilha CSV
 import * as repositorio from "../repositories/pedidoPgRepository.js";
 
 // Texto com ; ou aspas vai entre aspas, e a aspa de dentro dobra
@@ -40,7 +40,7 @@ export function gerarCsv(pedidos) {
     ];
     linhas.push(colunas.map(campo).join(";"));
   }
-  return "\uFEFF" + linhas.join("\n") + "\n"; // BOM: o Excel lÃª os acentos
+    return "\uFEFF" + linhas.join("\n") + "\n";
 }
 
 export async function pedidosCsv() {

@@ -3,8 +3,15 @@ import express from "express";
 import path from "node:path";
 import rotasProdutos from "./rotas/produtos.js";
 import rotasPedidos from "./rotas/pedidos.js";
-import { ErroValidacao, ErroNaoEncontrado } from "./erros.js";
-
+import rotasAuth from "./rotas/auth.js";
+import rotasRelatorios from "./rotas/relatorios.js";
+import {
+  ErroValidacao,
+  ErroNaoEncontrado,
+  ErroNaoAutenticado,
+  ErroSemPermissao,
+} from "./erros.js";
+import { auditar } from "./middlewares/auditar.js";
 const app = express();
 
 // 1. O log: toda requisição passa aqui primeiro
@@ -12,6 +19,8 @@ app.use((req, res, next) => {
   console.log(`${req.method} ${req.url}`);
   next();
 });
+// 1b. A auditoria: anota quem acessou conta, pedidos e relatórios
+app.use(auditar);
 
 // 2. O corpo em JSON vira objeto no req.body
 app.use(express.json());
@@ -22,10 +31,14 @@ app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 // 4. As rotas
 app.use(rotasProdutos);
 app.use(rotasPedidos);
+app.use(rotasAuth);
+app.use(rotasRelatorios);
 
 // 5. Nenhuma rota atendeu: 404
 app.use((req, res) => {
-  res.status(404).json({ erro: `rota não encontrada: ${req.method} ${req.url}` });
+  res
+    .status(404)
+    .json({ erro: `rota não encontrada: ${req.method} ${req.url}` });
 });
 
 // 6. A central de erros: cada erro com o seu status
@@ -36,6 +49,14 @@ app.use((erro, req, res, next) => {
   if (erro instanceof ErroNaoEncontrado) {
     return res.status(404).json({ erro: erro.message });
   }
+  if (erro instanceof ErroNaoAutenticado) {
+    return res.status(401).json({ erro: erro.message });
+  }
+
+  if (erro instanceof ErroSemPermissao) {
+    return res.status(403).json({ erro: erro.message });
+  }
+
   if (erro.type === "entity.parse.failed") {
     return res.status(400).json({ erro: "o corpo não é um JSON válido" });
   }
