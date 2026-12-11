@@ -3,6 +3,7 @@ import express from "express";
 import path from "node:path";
 import rotasProdutos from "./rotas/produtos.js";
 import rotasPedidos from "./rotas/pedidos.js";
+import rotasSaude from "./rotas/saude.js";
 import rotasAuth from "./rotas/auth.js";
 import rotasRelatorios from "./rotas/relatorios.js";
 import {
@@ -33,6 +34,7 @@ app.use(rotasProdutos);
 app.use(rotasPedidos);
 app.use(rotasAuth);
 app.use(rotasRelatorios);
+app.use(rotasSaude);
 
 // 5. Nenhuma rota atendeu: 404
 app.use((req, res) => {
